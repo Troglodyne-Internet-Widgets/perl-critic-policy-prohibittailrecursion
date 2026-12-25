@@ -129,7 +129,7 @@ One violation for each call of the sub to itself.
 =cut
 
 sub violates {
-    my ( $self, $elem ) = @_;
+    my ( $self, $elem, $doc ) = @_;
 
     if ( $elem->isa('PPI::Token::Word') ) {
         return () unless $elem->content eq '__SUB__' && _calls_current_sub($elem);
@@ -141,7 +141,7 @@ sub violates {
     return () if !$block || !defined $name || $name eq q{};
 
     my ($short) = $name =~ m/(\w+)\z/xs;
-    my %names = map { $_ => 1 } ( $short, $name, _package_of($elem) . "::$short" );
+    my %names = map { $_ => 1 } ( $short, $name, _package_of( $elem, $doc ) . "::$short" );
 
     my $found = $block->find( sub { $_[1]->isa('PPI::Token::Word') || $_[1]->isa('PPI::Token::Symbol') } ) || [];
     my @calls = grep { !_in_nested_sub( $_, $elem ) && _calls( $_, \%names ) } @$found;
@@ -199,10 +199,11 @@ sub _in_nested_sub {
 }
 
 # The package that $elem is declared in: the last package statement before it.
+# $doc is the Perl::Critic::Document, whose find by class name is cached.
 sub _package_of {
-    my ($elem) = @_;
+    my ( $elem, $doc ) = @_;
 
-    my $packages = $elem->top->find('PPI::Statement::Package') || [];
+    my $packages = $doc->find('PPI::Statement::Package') || [];
     my $package  = 'main';
     foreach my $statement (@$packages) {
         last unless _before( $statement, $elem );
