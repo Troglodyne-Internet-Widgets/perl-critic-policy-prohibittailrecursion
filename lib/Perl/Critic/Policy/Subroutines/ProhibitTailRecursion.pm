@@ -88,6 +88,10 @@ from anywhere.
 
 None.
 
+Returns nothing.
+
+    my @parameters = $policy->supported_parameters();
+
 =cut
 
 Readonly::Scalar my $DESC => 'A sub calls itself';
@@ -102,6 +106,10 @@ sub supported_parameters { return () }
 
 Medium: the code works until an input is deep enough, and then it fails.
 
+Returns Int, the severity.
+
+    my $severity = $policy->default_severity();
+
 =cut
 
 sub default_severity { return $SEVERITY_MEDIUM }
@@ -109,6 +117,10 @@ sub default_severity { return $SEVERITY_MEDIUM }
 =head3 default_themes
 
 C<performance>.
+
+Returns a list of Str, the themes.
+
+    my @themes = $policy->default_themes();
 
 =cut
 
@@ -118,6 +130,10 @@ sub default_themes { return qw{performance} }
 
 A named sub, for a call to it by name, and a word, for C<__SUB__>.
 
+Returns a list of Str, the classes of PPI element that L</violates> gets.
+
+    my @classes = $policy->applies_to();
+
 =cut
 
 sub applies_to { return qw{PPI::Statement::Sub PPI::Token::Word} }
@@ -125,6 +141,11 @@ sub applies_to { return qw{PPI::Statement::Sub PPI::Token::Word} }
 =head3 violates
 
 One violation for each call of the sub to itself.
+
+Returns a list of Perl::Critic::Violation objects, which is empty when the
+element calls nothing of itself.
+
+    my @violations = $policy->violates( $elem, $doc );
 
 =cut
 
