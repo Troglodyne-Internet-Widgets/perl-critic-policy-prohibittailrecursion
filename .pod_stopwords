@@ -250,3 +250,5 @@ whitespace
 YAML
 invocant
 recurses
+PPI
+Str
