@@ -4,7 +4,7 @@ Perl::Critic::Policy::Subroutines::ProhibitTailRecursion - Do not call a sub fro
 
 # VERSION
 
-version 0.001
+version 0.002
 
 # Perl::Critic::Policy::Subroutines::ProhibitTailRecursion
 
@@ -74,26 +74,57 @@ from anywhere.
 
 None.
 
+Returns nothing.
+
+```perl
+my @parameters = $policy->supported_parameters();
+```
+
 ### default\_severity
 
 Medium: the code works until an input is deep enough, and then it fails.
+
+Returns Int, the severity.
+
+```perl
+my $severity = $policy->default_severity();
+```
 
 ### default\_themes
 
 `performance`.
 
+Returns a list of Str, the themes.
+
+```perl
+my @themes = $policy->default_themes();
+```
+
 ### applies\_to
 
 A named sub, for a call to it by name, and a word, for `__SUB__`.
+
+Returns a list of Str, the classes of PPI element that ["violates"](#violates) gets.
+
+```perl
+my @classes = $policy->applies_to();
+```
 
 ### violates
 
 One violation for each call of the sub to itself.
 
+Returns a list of Perl::Critic::Violation objects, which is empty when the
+element calls nothing of itself.
+
+```perl
+my @violations = $policy->violates( $elem, $doc );
+```
+
 # BUGS
 
 Please report any bugs or feature requests on the bugtracker website
-[https://github.com/teodesian/perl-critic-policy-prohibittailrecursion/issues](https://github.com/teodesian/perl-critic-policy-prohibittailrecursion/issues)
+[https://github.com/Troglodyne-Internet-Widgets/perl-critic-policy-prohibittailrecursion/issues](https://github.com/Troglodyne-Internet-Widgets/perl-critic-policy-prohibittailrecursion/issues)
 
 When submitting a bug or request, please include a test-file or a
 patch to an existing test-file that illustrates the bug or desired
@@ -104,6 +135,11 @@ feature.
 Current Maintainers:
 
 - George S. Baugh <george@troglodyne.net>
+
+# CONTRIBUTORS
+
+- troglodyne-bot <troglodyne-bot@users.noreply.github.com>
+- troglodyne-robot <trogbot@troglodyne.net>
 
 # COPYRIGHT AND LICENSE
 
